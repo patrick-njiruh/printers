@@ -1,0 +1,89 @@
+-- Create the database
+CREATE DATABASE color_shades_printers;
+USE color_shades_printers;
+
+-- Users table (simplified without name field)
+CREATE TABLE users (
+    email VARCHAR(100) NOT NULL PRIMARY KEY,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('admin','employee') NOT NULL
+);
+
+-- Customers table
+CREATE TABLE customers (
+    contact VARCHAR(100) NOT NULL PRIMARY KEY,
+    order_type VARCHAR(50) NOT NULL,
+    order_date DATE NOT NULL,
+    order_details TEXT
+);
+
+-- Inventory table
+CREATE TABLE inventory (
+    item_name VARCHAR(100) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    quantity INT NOT NULL,
+    price DECIMAL(10,2),
+    description TEXT NOT NULL,
+    PRIMARY KEY (item_name, category)
+);
+
+-- Financial records table
+CREATE TABLE financial_records (
+    transaction_date DATE NOT NULL,
+    transaction_type ENUM('income','expense','investment','loan') NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    reference VARCHAR(100),
+    description TEXT NOT NULL,
+    PRIMARY KEY (transaction_date, reference)
+);
+
+
+
+
+INSERT INTO users (email, password, role) 
+VALUES ('admin@colorshades.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin');
+
+
+INSERT INTO users (email, password, role) 
+VALUES ('employee@colorshades.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'employee');
+
+
+
+
+
+-- Users table (adding name field)
+CREATE TABLE users (
+    email VARCHAR(100) NOT NULL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('admin','employee') NOT NULL
+);
+
+-- Customers table (adding name field)
+CREATE TABLE customers (
+    contact VARCHAR(100) NOT NULL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    order_type VARCHAR(50) NOT NULL,
+    order_date DATE NOT NULL,
+    order_details TEXT
+);
+
+-- Inventory table remains the same (no name field needed)
+CREATE TABLE inventory (
+    item_name VARCHAR(100) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    quantity INT NOT NULL,
+    price DECIMAL(10,2),
+    description TEXT NOT NULL,
+    PRIMARY KEY (item_name, category)
+);
+
+-- Financial records table remains the same (no name field needed)
+CREATE TABLE financial_records (
+    transaction_date DATE NOT NULL,
+    transaction_type ENUM('income','expense','investment','loan') NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    reference VARCHAR(100),
+    description TEXT NOT NULL,
+    PRIMARY KEY (transaction_date, reference)
+);
